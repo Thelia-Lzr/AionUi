@@ -11,19 +11,27 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './MessageThinking.module.css';
 
+/**
+ * Format completed thinking duration in ms; returns null when no positive duration was recorded.
+ */
+export function formatThinkingDuration(ms: number | undefined, sUnit: string, mUnit: string): string | null {
+  if (typeof ms !== 'number' || !Number.isFinite(ms) || ms <= 0) {
+    return null;
+  }
+  if (ms < 1000) {
+    return `<1${sUnit}`;
+  }
+  const seconds = Math.max(1, Math.round(ms / 1000));
+  if (seconds < 60) {
+    return `${seconds}${sUnit}`;
+  }
+  const minutes = Math.floor(seconds / 60);
+  const remaining = seconds % 60;
+  return `${minutes}${mUnit} ${remaining}${sUnit}`;
+}
+
 const MessageThinking: React.FC<{ message: IMessageThinking }> = ({ message }) => {
   const { t } = useTranslation();
-
-  const formatDuration = (ms: number): string => {
-    const seconds = Math.floor(ms / 1000);
-    const sUnit = t('common.unit.second_short', { defaultValue: 's' });
-    const mUnit = t('common.unit.minute_short', { defaultValue: 'm' });
-
-    if (seconds < 60) return `${seconds}${sUnit}`;
-    const minutes = Math.floor(seconds / 60);
-    const remaining = seconds % 60;
-    return `${minutes}${mUnit} ${remaining}${sUnit}`;
-  };
 
   const formatElapsedTime = (seconds: number): string => {
     const sUnit = t('common.unit.second_short', { defaultValue: 's' });
@@ -73,8 +81,15 @@ const MessageThinking: React.FC<{ message: IMessageThinking }> = ({ message }) =
     }
   }, [text, isDone, expanded]);
 
+  const formattedDuration = formatThinkingDuration(
+    duration,
+    t('common.unit.second_short', { defaultValue: 's' }),
+    t('common.unit.minute_short', { defaultValue: 'm' })
+  );
   const summaryText = isDone
-    ? `${t('conversation.thinking.complete', { defaultValue: 'Thought complete' })} · ${formatDuration(duration || 0)}`
+    ? formattedDuration
+      ? `${t('conversation.thinking.complete', { defaultValue: 'Thought complete' })} · ${formattedDuration}`
+      : t('conversation.thinking.complete', { defaultValue: 'Thought complete' })
     : `${subject || t('conversation.thinking.label', { defaultValue: 'Thinking...' })} · ${formatElapsedTime(elapsedTime)}`;
 
   return (
