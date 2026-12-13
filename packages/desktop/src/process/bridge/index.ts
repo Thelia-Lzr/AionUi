@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { initAgentUsageBridge } from './agentUsageBridge';
 import { initApplicationBridge } from './applicationBridge';
 import { initDialogBridge } from './dialogBridge';
 import { initUpdateBridge } from './updateBridge';
@@ -16,6 +17,7 @@ import { initThemeBridge } from './themeBridge';
 export type BridgeDependencies = Record<string, never>;
 
 export function initAllBridges(_deps: BridgeDependencies = {}): void {
+  initAgentUsageBridge();
   initDialogBridge();
   initApplicationBridge();
   initWindowControlsBridge();
@@ -27,6 +29,7 @@ export function initAllBridges(_deps: BridgeDependencies = {}): void {
 }
 
 export {
+  initAgentUsageBridge,
   initApplicationBridge,
   initDialogBridge,
   initNotificationBridge,

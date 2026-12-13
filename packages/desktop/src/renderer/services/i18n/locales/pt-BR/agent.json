@@ -55,5 +55,18 @@
     "failed": "Falha ao reconectar o agente",
     "initializingTooltip": "O agente está sendo inicializado. Reconecte quando estiver pronto",
     "processingTooltip": "Aguarde a resposta atual terminar antes de reconectar"
+  },
+  "usage": {
+    "title": "Cota de Uso",
+    "short5h": "5h",
+    "shortWeekly": "7d",
+    "session5h": "Janela de 5 horas",
+    "weekly": "Janela semanal",
+    "resetsIn": "Reinicia em {{time}}",
+    "resetsAt": "Reinicia {{time}}",
+    "refresh": "Atualizar",
+    "poolGemini": "Modelos Gemini",
+    "poolThirdParty": "Claude / GPT",
+    "poolDefault": "Cota"
   }
 }

@@ -10,6 +10,7 @@ import { Delete, EditTwo, Robot } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import type { Assistant } from '@/common/types/agent/assistantTypes';
 import { resolveAgentAvatar, useAgentLogos } from '@/renderer/utils/model/agentLogo';
+import AgentUsageBadge from '@/renderer/components/agent/AgentUsageBadge';
 import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
 import {
   type AgentManagementStatus,
@@ -157,6 +158,7 @@ const AgentCard: React.FC<AgentCardProps> = (props) => {
             >
               {t(statusLabelKey(displayStatus))}
             </Tag>
+            <AgentUsageBadge backend={agent.backend || agent.agent_type} variant='card' />
             {diagnostics && (
               <Tooltip content={diagnostics}>
                 <Typography.Text className='flex-shrink-0 text-11px text-t-secondary'>ⓘ</Typography.Text>

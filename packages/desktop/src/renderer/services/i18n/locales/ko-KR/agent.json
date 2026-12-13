@@ -55,5 +55,18 @@
     "failed": "에이전트 다시 연결에 실패했습니다",
     "initializingTooltip": "에이전트를 초기화하는 중입니다. 완료된 후 다시 연결하세요",
     "processingTooltip": "현재 답변이 완료된 후 다시 연결하세요"
+  },
+  "usage": {
+    "title": "사용량 할당",
+    "short5h": "5h",
+    "shortWeekly": "7d",
+    "session5h": "5시간 창",
+    "weekly": "주간 창",
+    "resetsIn": "{{time}} 후 재설정",
+    "resetsAt": "{{time}} 재설정",
+    "refresh": "새로고침",
+    "poolGemini": "Gemini 모델",
+    "poolThirdParty": "Claude / GPT",
+    "poolDefault": "할당량"
   }
 }

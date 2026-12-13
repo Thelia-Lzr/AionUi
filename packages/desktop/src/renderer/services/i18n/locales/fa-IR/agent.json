@@ -55,5 +55,18 @@
     "failed": "اتصال مجدد عامل ناموفق بود",
     "initializingTooltip": "عامل در حال راه‌اندازی است. پس از آماده شدن دوباره متصل شوید",
     "processingTooltip": "قبل از اتصال مجدد، منتظر پایان پاسخ فعلی باشید"
+  },
+  "usage": {
+    "title": "سهمیه مصرف",
+    "short5h": "۵س",
+    "shortWeekly": "۷ر",
+    "session5h": "بازه ۵ ساعته",
+    "weekly": "بازه هفتگی",
+    "resetsIn": "بازنشانی تا {{time}}",
+    "resetsAt": "بازنشانی {{time}}",
+    "refresh": "به‌روزرسانی",
+    "poolGemini": "مدل‌های Gemini",
+    "poolThirdParty": "Claude / GPT",
+    "poolDefault": "سهمیه"
   }
 }

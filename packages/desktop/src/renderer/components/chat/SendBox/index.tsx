@@ -247,6 +247,7 @@ const SendBox: React.FC<{
   loading?: boolean;
   className?: string;
   tools?: React.ReactNode;
+  leftToolsExtra?: React.ReactNode;
   rightTools?: React.ReactNode;
   prefix?: React.ReactNode;
   placeholder?: string;
@@ -304,6 +305,7 @@ const SendBox: React.FC<{
   className,
   loading,
   tools,
+  leftToolsExtra,
   rightTools,
   disabled,
   sendDisabled = false,
@@ -2125,6 +2127,7 @@ const SendBox: React.FC<{
               <span className='sendbox-left-tool-group'>
                 {renderedTools}
                 {draftActionButton}
+                {leftToolsExtra}
               </span>
             </div>
           )}
@@ -2230,6 +2233,7 @@ const SendBox: React.FC<{
               <span className='sendbox-left-tool-group'>
                 {renderedTools}
                 {draftActionButton}
+                {leftToolsExtra}
               </span>
             </div>
             <div className='sendbox-actions flex items-center gap-1'>

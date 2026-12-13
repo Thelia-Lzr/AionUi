@@ -26,6 +26,7 @@ import ChatLayout from './ChatLayout';
 import ChatSlider from './ChatSlider.tsx';
 import AcpModelSelector from '@/renderer/components/agent/AcpModelSelector';
 import AcpRuntimeRestartButton from '@/renderer/components/agent/AcpRuntimeRestartButton';
+import AgentUsageBadge from '@/renderer/components/agent/AgentUsageBadge';
 import { getConversationOrNull } from '@/renderer/pages/conversation/utils/conversationCache';
 import { getConversationCreateErrorMessage } from '@/renderer/pages/conversation/utils/conversationCreateError';
 import GoogleModelSelector from '../platforms/gemini/GoogleModelSelector';
@@ -412,6 +413,19 @@ const ChatConversation: React.FC<{
           <CronJobManager conversation_id={conversation.id} cron_job_id={cronJobId} />
         </div>
       )}
+      {conversation &&
+        (conversation.type === 'acp' || conversation.type === 'antigravity') &&
+        !isMobile &&
+        !isLegacyReadOnlyConversation && (
+          <div className='shrink-0'>
+            <AgentUsageBadge
+              backend={resolvedConversationBackend}
+              currentModelId={(conversation.extra as { current_model_id?: string } | undefined)?.current_model_id}
+              conversationId={conversation.id}
+              variant='header'
+            />
+          </div>
+        )}
       {modelSelector && <div className='shrink-0'>{modelSelector}</div>}
       {conversation && conversation.type === 'acp' && !isMobile && !isLegacyReadOnlyConversation && (
         <div className='shrink-0'>

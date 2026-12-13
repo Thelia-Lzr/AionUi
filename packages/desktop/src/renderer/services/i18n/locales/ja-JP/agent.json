@@ -55,5 +55,18 @@
     "failed": "エージェントの再接続に失敗しました",
     "initializingTooltip": "エージェントを初期化中です。完了してから再接続してください",
     "processingTooltip": "現在の返信が完了してから再接続してください"
+  },
+  "usage": {
+    "title": "利用枠",
+    "short5h": "5h",
+    "shortWeekly": "7d",
+    "session5h": "5時間ウィンドウ",
+    "weekly": "週間ウィンドウ",
+    "resetsIn": "{{time}}後にリセット",
+    "resetsAt": "{{time}}にリセット",
+    "refresh": "更新",
+    "poolGemini": "Gemini モデル",
+    "poolThirdParty": "Claude / GPT",
+    "poolDefault": "利用枠"
   }
 }

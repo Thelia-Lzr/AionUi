@@ -55,5 +55,18 @@
     "failed": "代理重新連接失敗",
     "initializingTooltip": "代理正在初始化，請稍後再重新連接",
     "processingTooltip": "請等目前回覆結束後再重新連接"
+  },
+  "usage": {
+    "title": "額度用量",
+    "short5h": "5h",
+    "shortWeekly": "週",
+    "session5h": "5 小時視窗",
+    "weekly": "每週視窗",
+    "resetsIn": "{{time}}後重設",
+    "resetsAt": "{{time}}重設",
+    "refresh": "重新整理",
+    "poolGemini": "Gemini 模型",
+    "poolThirdParty": "Claude / GPT",
+    "poolDefault": "額度"
   }
 }

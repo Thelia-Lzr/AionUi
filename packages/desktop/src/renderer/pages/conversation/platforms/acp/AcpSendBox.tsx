@@ -4,6 +4,7 @@ import { isBackendHttpError } from '@/common/adapter/httpBridge';
 import { isSideQuestionSupported } from '@/common/chat/sideQuestion';
 import { parseError, uuid } from '@/common/utils';
 import AgentModeSelector from '@/renderer/components/agent/AgentModeSelector';
+import AgentUsageBadge from '@/renderer/components/agent/AgentUsageBadge';
 import ContextUsageIndicator from '@/renderer/components/agent/ContextUsageIndicator';
 import CommandQueuePanel from '@/renderer/components/chat/CommandQueuePanel';
 import MobileActionSheet, {
@@ -846,6 +847,14 @@ Please check your local CLI tool authentication status`,
             openFileSelector={openFileSelector}
             onLocalFilesAdded={handleFilesAdded}
             loadedMcpStatuses={loadedMcpStatuses}
+          />
+        }
+        leftToolsExtra={
+          <AgentUsageBadge
+            backend={backend}
+            currentModelId={runtimeConfig.model?.currentValue ?? undefined}
+            conversationId={conversation_id}
+            variant='sendbox'
           />
         }
         rightTools={

@@ -55,5 +55,18 @@
     "failed": "代理重连失败",
     "initializingTooltip": "代理正在初始化，请稍后再重连",
     "processingTooltip": "请等当前回复结束后再重连"
+  },
+  "usage": {
+    "title": "额度用量",
+    "short5h": "5h",
+    "shortWeekly": "周",
+    "session5h": "5 小时窗口",
+    "weekly": "每周窗口",
+    "resetsIn": "{{time}}后重置",
+    "resetsAt": "{{time}}重置",
+    "refresh": "刷新",
+    "poolGemini": "Gemini 模型",
+    "poolThirdParty": "Claude / GPT",
+    "poolDefault": "额度"
   }
 }

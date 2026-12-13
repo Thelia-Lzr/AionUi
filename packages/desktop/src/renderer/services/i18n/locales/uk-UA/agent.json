@@ -55,5 +55,18 @@
     "failed": "Не вдалося перепідключити агента",
     "initializingTooltip": "Агент ініціалізується. Перепідключіться, коли він буде готовий",
     "processingTooltip": "Дочекайтеся завершення поточної відповіді перед перепідключенням"
+  },
+  "usage": {
+    "title": "Квота використання",
+    "short5h": "5г",
+    "shortWeekly": "7д",
+    "session5h": "5-годинне вікно",
+    "weekly": "Тижневе вікно",
+    "resetsIn": "Скидання через {{time}}",
+    "resetsAt": "Скидання {{time}}",
+    "refresh": "Оновити",
+    "poolGemini": "Моделі Gemini",
+    "poolThirdParty": "Claude / GPT",
+    "poolDefault": "Квота"
   }
 }

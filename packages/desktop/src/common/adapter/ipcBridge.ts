@@ -1500,6 +1500,17 @@ export const theme = {
   requestCurrent: bridge.buildProvider<Theme | null, void>('theme:request-current'),
 };
 
+export const agentUsage = {
+  getUsage: bridge.buildProvider<
+    import('@/common/types/agent/agentUsage').AgentUsageSnapshot | null,
+    import('@/common/types/agent/agentUsage').GetAgentUsageParams
+  >('agent-usage:get-usage'),
+  getAllUsage: bridge.buildProvider<
+    Record<string, import('@/common/types/agent/agentUsage').AgentUsageSnapshot | null>,
+    import('@/common/types/agent/agentUsage').GetAllAgentUsageParams
+  >('agent-usage:get-all-usage'),
+};
+
 // ---------------------------------------------------------------------------
 // System Settings — routed to /api/settings/* unless they need Electron-native side effects.
 // ---------------------------------------------------------------------------

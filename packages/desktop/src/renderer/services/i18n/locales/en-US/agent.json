@@ -55,5 +55,18 @@
     "failed": "Failed to reconnect agent",
     "initializingTooltip": "The agent is initializing. Reconnect when it is ready",
     "processingTooltip": "Wait for the current reply to finish before reconnecting"
+  },
+  "usage": {
+    "title": "Usage Quota",
+    "short5h": "5h",
+    "shortWeekly": "7d",
+    "session5h": "5-Hour Window",
+    "weekly": "Weekly Window",
+    "resetsIn": "Resets in {{time}}",
+    "resetsAt": "Resets {{time}}",
+    "refresh": "Refresh",
+    "poolGemini": "Gemini Models",
+    "poolThirdParty": "Claude / GPT",
+    "poolDefault": "Quota"
   }
 }
