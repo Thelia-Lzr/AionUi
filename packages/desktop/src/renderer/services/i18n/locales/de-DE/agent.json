@@ -57,11 +57,11 @@
     "processingTooltip": "Warten Sie auf das Ende der aktuellen Antwort, bevor Sie neu verbinden"
   },
   "usage": {
-    "title": "Nutzungskontingent",
+    "title": "Verbleibendes Kontingent",
     "short5h": "5h",
     "shortWeekly": "7T",
-    "session5h": "5-Stunden-Fenster",
-    "weekly": "Wochenfenster",
+    "session5h": "5-Stunden verbleibend",
+    "weekly": "Wöchentlich verbleibend",
     "resetsIn": "Zurücksetzung in {{time}}",
     "resetsAt": "Zurücksetzung {{time}}",
     "refresh": "Aktualisieren",

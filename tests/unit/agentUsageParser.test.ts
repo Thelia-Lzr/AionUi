@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { selectAgentUsagePool } from '@/common/types/agent/agentUsage';
+import { getRemainingPercent, selectAgentUsagePool } from '@/common/types/agent/agentUsage';
 import { mapBackendToCodexBarProvider, parseCodexBarUsageJson } from '@/process/services/agentUsage/parseCodexBarUsage';
 
 describe('mapBackendToCodexBarProvider', () => {
@@ -198,5 +198,16 @@ describe('parseCodexBarUsageJson', () => {
       updatedAt: 1700000000003,
       error: 'Invalid codexbar JSON output',
     });
+  });
+});
+
+describe('getRemainingPercent', () => {
+  it('converts used percentages into clamped remaining percentages', () => {
+    expect(getRemainingPercent(0)).toBe(100);
+    expect(getRemainingPercent(37.02)).toBeCloseTo(62.98);
+    expect(getRemainingPercent(100)).toBe(0);
+    expect(getRemainingPercent(-5)).toBe(100);
+    expect(getRemainingPercent(120)).toBe(0);
+    expect(getRemainingPercent(Number.NaN)).toBe(0);
   });
 });

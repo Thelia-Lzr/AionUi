@@ -57,11 +57,11 @@
     "processingTooltip": "請等目前回覆結束後再重新連接"
   },
   "usage": {
-    "title": "額度用量",
+    "title": "剩餘額度",
     "short5h": "5h",
     "shortWeekly": "週",
-    "session5h": "5 小時視窗",
-    "weekly": "每週視窗",
+    "session5h": "5 小時剩餘",
+    "weekly": "本週剩餘",
     "resetsIn": "{{time}}後重設",
     "resetsAt": "{{time}}重設",
     "refresh": "重新整理",

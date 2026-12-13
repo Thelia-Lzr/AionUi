@@ -48,6 +48,16 @@ export type GetAllAgentUsageParams = {
 const THIRD_PARTY_MODEL_RE = /claude|gpt|o[134]/i;
 
 /**
+ * Convert a used percentage (0..100) into a clamped remaining percentage (0..100).
+ */
+export function getRemainingPercent(usedPercent: number): number {
+  if (!Number.isFinite(usedPercent)) {
+    return 0;
+  }
+  return Math.max(0, Math.min(100, 100 - usedPercent));
+}
+
+/**
  * Pick the quota pool matching the active model (for multi-pool providers such as Antigravity).
  */
 export function selectAgentUsagePool(

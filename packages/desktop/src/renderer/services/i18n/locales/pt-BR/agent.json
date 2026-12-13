@@ -57,11 +57,11 @@
     "processingTooltip": "Aguarde a resposta atual terminar antes de reconectar"
   },
   "usage": {
-    "title": "Cota de Uso",
+    "title": "Cota restante",
     "short5h": "5h",
     "shortWeekly": "7d",
-    "session5h": "Janela de 5 horas",
-    "weekly": "Janela semanal",
+    "session5h": "Restante (5 h)",
+    "weekly": "Restante semanal",
     "resetsIn": "Reinicia em {{time}}",
     "resetsAt": "Reinicia {{time}}",
     "refresh": "Atualizar",

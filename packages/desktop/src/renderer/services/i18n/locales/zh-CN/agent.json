@@ -57,11 +57,11 @@
     "processingTooltip": "请等当前回复结束后再重连"
   },
   "usage": {
-    "title": "额度用量",
+    "title": "剩余额度",
     "short5h": "5h",
     "shortWeekly": "周",
-    "session5h": "5 小时窗口",
-    "weekly": "每周窗口",
+    "session5h": "5 小时剩余",
+    "weekly": "本周剩余",
     "resetsIn": "{{time}}后重置",
     "resetsAt": "{{time}}重置",
     "refresh": "刷新",

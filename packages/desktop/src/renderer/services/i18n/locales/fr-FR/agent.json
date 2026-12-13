@@ -57,11 +57,11 @@
     "processingTooltip": "Attendez la fin de la réponse en cours avant de reconnecter"
   },
   "usage": {
-    "title": "Quota d’utilisation",
+    "title": "Quota restant",
     "short5h": "5h",
     "shortWeekly": "7j",
-    "session5h": "Fenêtre de 5 heures",
-    "weekly": "Fenêtre hebdomadaire",
+    "session5h": "Restant (5 h)",
+    "weekly": "Restant hebdomadaire",
     "resetsIn": "Réinitialisation dans {{time}}",
     "resetsAt": "Réinitialisation {{time}}",
     "refresh": "Actualiser",

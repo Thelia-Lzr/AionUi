@@ -57,11 +57,11 @@
     "processingTooltip": "Yeniden bağlanmadan önce mevcut yanıtın bitmesini bekleyin"
   },
   "usage": {
-    "title": "Kullanım Kotası",
+    "title": "Kalan Kota",
     "short5h": "5s",
     "shortWeekly": "7g",
-    "session5h": "5 Saatlik Pencere",
-    "weekly": "Haftalık Pencere",
+    "session5h": "5 saatlik kalan",
+    "weekly": "Haftalık kalan",
     "resetsIn": "{{time}} içinde sıfırlanır",
     "resetsAt": "{{time}} sıfırlanır",
     "refresh": "Yenile",

@@ -57,11 +57,11 @@
     "processingTooltip": "現在の返信が完了してから再接続してください"
   },
   "usage": {
-    "title": "利用枠",
+    "title": "残りクォータ",
     "short5h": "5h",
     "shortWeekly": "7d",
-    "session5h": "5時間ウィンドウ",
-    "weekly": "週間ウィンドウ",
+    "session5h": "5時間残り",
+    "weekly": "週間残り",
     "resetsIn": "{{time}}後にリセット",
     "resetsAt": "{{time}}にリセット",
     "refresh": "更新",

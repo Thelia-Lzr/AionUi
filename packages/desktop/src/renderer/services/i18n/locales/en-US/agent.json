@@ -57,11 +57,11 @@
     "processingTooltip": "Wait for the current reply to finish before reconnecting"
   },
   "usage": {
-    "title": "Usage Quota",
+    "title": "Remaining Quota",
     "short5h": "5h",
     "shortWeekly": "7d",
-    "session5h": "5-Hour Window",
-    "weekly": "Weekly Window",
+    "session5h": "5-hour remaining",
+    "weekly": "Weekly remaining",
     "resetsIn": "Resets in {{time}}",
     "resetsAt": "Resets {{time}}",
     "refresh": "Refresh",

@@ -57,11 +57,11 @@
     "processingTooltip": "현재 답변이 완료된 후 다시 연결하세요"
   },
   "usage": {
-    "title": "사용량 할당",
+    "title": "남은 할당량",
     "short5h": "5h",
     "shortWeekly": "7d",
-    "session5h": "5시간 창",
-    "weekly": "주간 창",
+    "session5h": "5시간 남음",
+    "weekly": "주간 남음",
     "resetsIn": "{{time}} 후 재설정",
     "resetsAt": "{{time}} 재설정",
     "refresh": "새로고침",

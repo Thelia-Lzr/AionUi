@@ -8,7 +8,12 @@ import { Button, Popover } from '@arco-design/web-react';
 import { Refresh } from '@icon-park/react';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { selectAgentUsagePool, type AgentUsagePool, type AgentUsageWindow } from '@/common/types/agent/agentUsage';
+import {
+  getRemainingPercent,
+  selectAgentUsagePool,
+  type AgentUsagePool,
+  type AgentUsageWindow,
+} from '@/common/types/agent/agentUsage';
 import { useAgentUsage } from '@/renderer/hooks/agent/useAgentUsage';
 
 export type AgentUsageBadgeProps = {
@@ -45,24 +50,24 @@ function formatCountdown(resetsAt?: string): string | null {
   return `${minutes}m`;
 }
 
-function getPercentToneClass(percent: number): string {
-  if (percent >= 90) {
-    return 'text-[rgb(var(--danger-6))]';
+function getRemainingToneClass(remainingPercent: number): string {
+  if (remainingPercent <= 10) {
+    return 'text-danger';
   }
-  if (percent >= 75) {
-    return 'text-[rgb(var(--warning-6))]';
+  if (remainingPercent <= 25) {
+    return 'text-warning';
   }
   return 'text-t-secondary';
 }
 
-function getBarFillClass(percent: number): string {
-  if (percent >= 90) {
-    return 'bg-[rgb(var(--danger-6))]';
+function getRemainingBarFillClass(remainingPercent: number): string {
+  if (remainingPercent <= 10) {
+    return 'bg-danger';
   }
-  if (percent >= 75) {
-    return 'bg-[rgb(var(--warning-6))]';
+  if (remainingPercent <= 25) {
+    return 'bg-warning';
   }
-  return 'bg-[rgb(var(--primary-6))]';
+  return 'bg-primary';
 }
 
 function formatRoundedPercent(value: number): string {
@@ -102,16 +107,20 @@ const AgentUsageBadge: React.FC<AgentUsageBadgeProps> = ({
     return null;
   }
 
+  const remaining5h = activePool.session5h ? getRemainingPercent(activePool.session5h.usedPercent) : undefined;
+  const remainingWeekly = activePool.weekly ? getRemainingPercent(activePool.weekly.usedPercent) : undefined;
+
   const summaryParts: string[] = [];
-  if (activePool.session5h) {
-    summaryParts.push(`${t('agent.usage.short5h')} ${formatRoundedPercent(activePool.session5h.usedPercent)}`);
+  if (remaining5h !== undefined) {
+    summaryParts.push(`${t('agent.usage.short5h')} ${formatRoundedPercent(remaining5h)}`);
   }
-  if (activePool.weekly) {
-    summaryParts.push(`${t('agent.usage.shortWeekly')} ${formatRoundedPercent(activePool.weekly.usedPercent)}`);
+  if (remainingWeekly !== undefined) {
+    summaryParts.push(`${t('agent.usage.shortWeekly')} ${formatRoundedPercent(remainingWeekly)}`);
   }
 
-  const maxPercent = Math.max(activePool.session5h?.usedPercent ?? 0, activePool.weekly?.usedPercent ?? 0);
-  const toneClass = getPercentToneClass(maxPercent);
+  const remainingValues = [remaining5h, remainingWeekly].filter((value): value is number => value !== undefined);
+  const minRemaining = remainingValues.length > 0 ? Math.min(...remainingValues) : 100;
+  const toneClass = getRemainingToneClass(minRemaining);
 
   const resolvePoolTitle = (pool: AgentUsagePool): string => {
     if (pool.labelKey === 'gemini') {
@@ -126,20 +135,23 @@ const AgentUsageBadge: React.FC<AgentUsageBadgeProps> = ({
   const renderWindowRow = (win: AgentUsageWindow, title: string) => {
     const countdown = formatCountdown(win.resetsAt);
     const resetLabel = countdown ? t('agent.usage.resetsIn', { time: countdown }) : null;
-    const widthPercent = Math.max(0, Math.min(100, win.usedPercent));
+    const remainingPercent = getRemainingPercent(win.usedPercent);
 
     return (
       <div key={win.id} className='flex flex-col gap-4px'>
         <div className='flex items-center justify-between gap-12px'>
           <span className='text-12px text-t-secondary'>{title}</span>
-          <span className={`text-12px font-medium tabular-nums ${getPercentToneClass(win.usedPercent)}`}>
-            {formatRoundedPercent(win.usedPercent)}
+          <span className={`text-12px font-medium tabular-nums ${getRemainingToneClass(remainingPercent)}`}>
+            {formatRoundedPercent(remainingPercent)}
           </span>
         </div>
-        <div className='h-4px w-full overflow-hidden rounded-full bg-fill-3'>
+        <div className='h-6px w-full overflow-hidden rounded-full bg-fill-3'>
           <div
-            className={`h-full rounded-full transition-all duration-300 ${getBarFillClass(win.usedPercent)}`}
-            style={{ width: `${widthPercent}%` }}
+            className={`h-full rounded-full transition-all duration-300 ${getRemainingBarFillClass(remainingPercent)}`}
+            style={{
+              width: `${remainingPercent}%`,
+              minWidth: remainingPercent > 0 ? '2px' : undefined,
+            }}
           />
         </div>
         {resetLabel && <div className='text-11px text-t-tertiary'>{resetLabel}</div>}
