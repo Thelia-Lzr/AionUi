@@ -148,7 +148,8 @@ const DefaultsSection: React.FC<DefaultsSectionProps> = ({
             }}
             disabled={!canEditDefaultModelAndPermission}
             allowClear={false}
-            showSearch={modelOptions.length > DROPDOWN_SEARCH_THRESHOLD}
+            showSearch
+            allowCreate
             filterOption={filterSelectOption}
             placeholder={t('settings.assistantSelectDefaultModel', { defaultValue: 'Select a model' })}
             notFoundContent={t('settings.assistantNoAvailableModels', {

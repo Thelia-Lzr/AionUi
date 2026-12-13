@@ -1417,5 +1417,13 @@
   "crossSessionMessageDesc": "Permite que agentes enviem mensagens para suas outras conversas. Desativar também desliga a menção @@ na caixa de entrada.",
   "crossSessionMessageDisabledBanner": "As mensagens entre conversas estão desativadas, a menção @@ não está disponível.",
   "crossSessionMessageResume": "Ativar novamente",
-  "crossSessionMessageUpdateFailed": "Falha ao atualizar a configuração de mensagens entre conversas"
+  "crossSessionMessageUpdateFailed": "Falha ao atualizar a configuração de mensagens entre conversas",
+  "assistantFallbackAgent": "Fallback",
+  "assistantFallbackAgentPlaceholder": "Nenhum (opcional)",
+  "assistantFallbackModelPlaceholder": "Modelo de fallback (opcional)",
+  "assistantFallbackHint": "Alterna automaticamente para este agente e modelo se o agente principal falhar.",
+  "assistantSubagentRole": "SubAgent",
+  "assistantSubagentCallableLabel": "Permitir invocação como SubAgent",
+  "assistantSubagentCallableHint": "Quando ativado, outros agentes podem delegar tarefas para este assistente.",
+  "assistantFallbackBadge": "Fallback: {{target}}"
 }

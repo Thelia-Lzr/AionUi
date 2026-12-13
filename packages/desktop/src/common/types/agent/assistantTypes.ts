@@ -51,6 +51,9 @@ export interface Assistant {
   team_selectable: boolean;
   team_block_reason?: string;
   deletable: boolean;
+  subagent_callable?: boolean;
+  fallback_agent_id?: string;
+  fallback_model_value?: string;
 }
 
 export interface AssistantProfile {
@@ -139,6 +142,9 @@ export interface AssistantDetail {
   defaults: AssistantDefaults;
   capabilities: AssistantCapabilities;
   preferences: AssistantPreferences;
+  subagent_callable?: boolean;
+  fallback_agent_id?: string;
+  fallback_model_value?: string;
 }
 
 export interface CreateAssistantRequest {
@@ -158,6 +164,9 @@ export interface CreateAssistantRequest {
   recommended_prompts?: string[];
   recommended_prompts_i18n?: Record<string, string[]>;
   defaults?: AssistantDefaultsRequest;
+  subagent_callable?: boolean;
+  fallback_agent_id?: string;
+  fallback_model_value?: string;
 }
 
 export type UpdateAssistantRequest = Partial<Omit<CreateAssistantRequest, 'id'>> & {

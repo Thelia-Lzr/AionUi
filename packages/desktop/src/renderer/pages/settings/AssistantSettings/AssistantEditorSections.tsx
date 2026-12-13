@@ -14,8 +14,8 @@ import type { AvailableBackend } from './types';
 import { filterAssistantEditorBackends } from './assistantUtils';
 import { AionInlineSearchInput } from '@/renderer/components/base';
 import { DROPDOWN_SEARCH_THRESHOLD } from '@/renderer/components/agent/runtimeSelectorOptions';
-import { Avatar, Select, Tag } from '@arco-design/web-react';
-import { Info, Robot } from '@icon-park/react';
+import { Avatar, Checkbox, Select, Tag } from '@arco-design/web-react';
+import { Connection, Info, LinkCloud, Robot } from '@icon-park/react';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import IdentitySection from './editor/IdentitySection';
@@ -42,7 +42,7 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({ edito
   const [skillsPopupVisible, setSkillsPopupVisible] = useState(false);
   const [mcpPopupVisible, setMcpPopupVisible] = useState(false);
 
-  const { isCreating, profile, agent, prompts, defaults, rules, skills, actions } = editor;
+  const { isCreating, profile, agent, fallback, subagent, prompts, defaults, rules, skills, actions } = editor;
   const editName = profile.name;
   const setEditName = profile.setName;
   const editDescription = profile.description;
@@ -185,6 +185,47 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({ edito
 
     return [];
   }, [currentAgentRuntimeModelInfo, currentBackend, editAgent, editAgentRuntimeKey, providerModelOptions]);
+  const fallbackBackend = useMemo(
+    () => (fallback.agentId ? availableBackends.find((option) => option.id === fallback.agentId) : undefined),
+    [availableBackends, fallback.agentId]
+  );
+  const fallbackAgentRuntimeCatalog = useMemo(
+    () =>
+      fallbackBackend
+        ? managedAgentRuntimeCatalog.find((agentMetadata) => agentMetadata.id === fallbackBackend.id)
+        : null,
+    [fallbackBackend, managedAgentRuntimeCatalog]
+  );
+  const fallbackAgentRuntimeModelInfo = useMemo(
+    () => buildAgentRuntimeModelInfo(fallbackAgentRuntimeCatalog),
+    [fallbackAgentRuntimeCatalog]
+  );
+  const fallbackModelOptions = useMemo(() => {
+    const runtimeKey = fallbackBackend?.runtimeKey || '';
+    if (runtimeKey === 'aionrs') {
+      return providerModelOptions;
+    }
+
+    if (fallbackAgentRuntimeModelInfo && fallbackAgentRuntimeModelInfo.available_models.length > 0) {
+      return fallbackAgentRuntimeModelInfo.available_models.map((model) => ({
+        key: `${fallback.agentId}-${model.id}`,
+        value: model.id,
+        label: model.label,
+        description: model.description,
+      }));
+    }
+
+    if (fallbackBackend && fallbackBackend.modelOptions.length > 0) {
+      return fallbackBackend.modelOptions.map((model) => ({
+        key: `${fallback.agentId}-${model.value}`,
+        value: model.value,
+        label: model.label,
+        description: model.description,
+      }));
+    }
+
+    return [];
+  }, [fallback.agentId, fallbackAgentRuntimeModelInfo, fallbackBackend, providerModelOptions]);
   const permissionOptions = useMemo<AgentModeOption[]>(
     () =>
       buildAgentRuntimeModeState(currentAgentRuntimeCatalog).options.map((option) => ({
@@ -514,6 +555,108 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({ edito
             <div className='mt-6px text-11px text-t-tertiary'>
               {t('settings.assistantEngineAffectsDefaults', {
                 defaultValue: 'Changing the main agent updates which model and permission values are available below.',
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div className='mt-14px flex items-center gap-12px'>
+          <div className='w-86px flex-shrink-0 text-13px text-t-secondary'>
+            <span className='flex items-center gap-6px leading-none'>
+              <span className='inline-flex shrink-0 items-center text-t-tertiary'>
+                <Connection theme='outline' size='14' />
+              </span>
+              <span>{t('settings.assistantFallbackAgent', { defaultValue: 'Fallback' })}</span>
+            </span>
+          </div>
+          <div className='min-w-0 flex-1'>
+            <div className='flex flex-col gap-8px sm:flex-row sm:items-center'>
+              <Select
+                className='w-full sm:flex-1'
+                getPopupContainer={getEditorSelectPopupContainer}
+                value={fallback.agentId || undefined}
+                onChange={(value) => fallback.setAgentId((value as string) || '')}
+                allowClear
+                placeholder={t('settings.assistantFallbackAgentPlaceholder', {
+                  defaultValue: 'None (optional)',
+                })}
+                data-testid='select-assistant-fallback-agent'
+                renderFormat={(_option, value) => {
+                  const selected = availableBackends.find((item) => item.id === value);
+                  if (!selected) return (value as string) ?? '';
+                  return (
+                    <span className='flex items-center gap-8px'>
+                      {renderAgentAvatar(selected)}
+                      <span className='truncate'>{selected.name}</span>
+                    </span>
+                  );
+                }}
+              >
+                {availableBackends.map((option) => (
+                  <Select.Option key={`fallback-${option.id}`} value={option.id}>
+                    <span className='flex items-center gap-8px'>
+                      {renderAgentAvatar(option)}
+                      <span className='truncate'>{option.name}</span>
+                    </span>
+                  </Select.Option>
+                ))}
+              </Select>
+              {fallback.agentId ? (
+                <Select
+                  className='w-full sm:flex-1'
+                  getPopupContainer={getEditorSelectPopupContainer}
+                  value={fallback.modelValue || undefined}
+                  onChange={(value) => fallback.setModelValue((value as string) || '')}
+                  allowClear
+                  showSearch
+                  allowCreate
+                  placeholder={t('settings.assistantFallbackModelPlaceholder', {
+                    defaultValue: 'Fallback model (optional)',
+                  })}
+                  data-testid='select-assistant-fallback-model'
+                >
+                  {fallbackModelOptions.map((option) => (
+                    <Select.Option key={option.key} value={option.value}>
+                      {option.label}
+                    </Select.Option>
+                  ))}
+                </Select>
+              ) : null}
+            </div>
+            <div className='mt-6px text-11px text-t-tertiary'>
+              {t('settings.assistantFallbackHint', {
+                defaultValue:
+                  'Automatically switches to this agent and model if the main agent fails or hits a startup error.',
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div className='mt-14px flex items-start gap-12px'>
+          <div className='w-86px flex-shrink-0 pt-2px text-13px text-t-secondary'>
+            <span className='flex items-center gap-6px leading-none'>
+              <span className='inline-flex shrink-0 items-center text-t-tertiary'>
+                <LinkCloud theme='outline' size='14' />
+              </span>
+              <span>{t('settings.assistantSubagentRole', { defaultValue: 'SubAgent' })}</span>
+            </span>
+          </div>
+          <div className='min-w-0 flex-1'>
+            <Checkbox
+              checked={subagent.callable}
+              onChange={(checked) => subagent.setCallable(checked)}
+              data-testid='checkbox-assistant-subagent-callable'
+            >
+              <span className='text-13px text-t-primary'>
+                {t('settings.assistantSubagentCallableLabel', {
+                  defaultValue: 'Allow other agents to invoke this assistant as a SubAgent',
+                })}
+              </span>
+            </Checkbox>
+            <div className='mt-4px text-11px text-t-tertiary'>
+              {t('settings.assistantSubagentCallableHint', {
+                defaultValue:
+                  'When enabled, other agents can delegate tasks to this assistant and stream its output in the SubAgent panel.',
               })}
             </div>
           </div>

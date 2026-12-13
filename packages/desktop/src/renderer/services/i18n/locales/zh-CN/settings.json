@@ -1415,5 +1415,13 @@
   "crossSessionMessageDesc": "允许 Agent 向你的其他会话发送消息。关闭后，输入框的 @@ 会话提及与投递能力同时停用。",
   "crossSessionMessageDisabledBanner": "跨会话消息已关闭，输入框的 @@ 会话提及不可用。",
   "crossSessionMessageResume": "重新开启",
-  "crossSessionMessageUpdateFailed": "跨会话消息设置更新失败"
+  "crossSessionMessageUpdateFailed": "跨会话消息设置更新失败",
+  "assistantFallbackAgent": "Fallback",
+  "assistantFallbackAgentPlaceholder": "不启用（可选）",
+  "assistantFallbackModelPlaceholder": "Fallback 模型（可选）",
+  "assistantFallbackHint": "主 Agent 启动失败或异常时，自动切换到该备用 Agent 与模型。",
+  "assistantSubagentRole": "SubAgent",
+  "assistantSubagentCallableLabel": "可以被当作 SubAgent 调用",
+  "assistantSubagentCallableHint": "勾选后，其他 Agent 可以将任务委派给该助手，并在右侧栏 SubAgent 标签页实时查看输出。",
+  "assistantFallbackBadge": "Fallback：{{target}}"
 }

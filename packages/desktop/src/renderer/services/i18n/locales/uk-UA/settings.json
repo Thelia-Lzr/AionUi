@@ -1429,5 +1429,13 @@
   "crossSessionMessageDesc": "Дозволяє агентам надсилати повідомлення до ваших інших розмов. Вимкнення також відключає згадку @@ у полі введення.",
   "crossSessionMessageDisabledBanner": "Повідомлення між розмовами вимкнено, згадка @@ недоступна.",
   "crossSessionMessageResume": "Увімкнути знову",
-  "crossSessionMessageUpdateFailed": "Не вдалося оновити налаштування повідомлень між розмовами"
+  "crossSessionMessageUpdateFailed": "Не вдалося оновити налаштування повідомлень між розмовами",
+  "assistantFallbackAgent": "Резерв (Fallback)",
+  "assistantFallbackAgentPlaceholder": "Не обрано (необов’язково)",
+  "assistantFallbackModelPlaceholder": "Резервна модель (необов’язково)",
+  "assistantFallbackHint": "Автоматично перемикається на цього агента та модель у разі збою основного агента.",
+  "assistantSubagentRole": "SubAgent",
+  "assistantSubagentCallableLabel": "Дозволити виклик як SubAgent",
+  "assistantSubagentCallableHint": "Коли увімкнено, інші агенти можуть делегувати завдання цьому асистенту.",
+  "assistantFallbackBadge": "Fallback: {{target}}"
 }

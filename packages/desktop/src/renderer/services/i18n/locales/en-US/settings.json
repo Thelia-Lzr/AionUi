@@ -1414,5 +1414,13 @@
   "crossSessionMessageDesc": "Let agents send messages to your other conversations. Turning this off also disables the @@ conversation mention in the input box.",
   "crossSessionMessageDisabledBanner": "Cross-conversation messages are off, so the @@ conversation mention is unavailable.",
   "crossSessionMessageResume": "Turn back on",
-  "crossSessionMessageUpdateFailed": "Failed to update the cross-conversation message setting"
+  "crossSessionMessageUpdateFailed": "Failed to update the cross-conversation message setting",
+  "assistantFallbackAgent": "Fallback",
+  "assistantFallbackAgentPlaceholder": "None (optional)",
+  "assistantFallbackModelPlaceholder": "Fallback model (optional)",
+  "assistantFallbackHint": "Automatically switches to this agent and model if the main agent fails or hits a startup error.",
+  "assistantSubagentRole": "SubAgent",
+  "assistantSubagentCallableLabel": "Allow other agents to invoke this assistant as a SubAgent",
+  "assistantSubagentCallableHint": "When enabled, other agents can delegate tasks to this assistant and stream its output in the SubAgent panel.",
+  "assistantFallbackBadge": "Fallback: {{target}}"
 }

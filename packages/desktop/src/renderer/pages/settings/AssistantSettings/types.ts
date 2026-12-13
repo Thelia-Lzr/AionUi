@@ -79,6 +79,16 @@ export type AssistantEditorViewModel = {
     setValue: (value: string) => void;
     availableBackends: AvailableBackend[];
   };
+  fallback: {
+    agentId: string;
+    setAgentId: (value: string) => void;
+    modelValue: string;
+    setModelValue: (value: string) => void;
+  };
+  subagent: {
+    callable: boolean;
+    setCallable: (value: boolean) => void;
+  };
   prompts: {
     text: string;
     setText: (value: string) => void;

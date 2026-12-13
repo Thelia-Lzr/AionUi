@@ -123,6 +123,16 @@ const AssistantSettings: React.FC = () => {
       setValue: editor.setEditAgent,
       availableBackends,
     },
+    fallback: {
+      agentId: editor.fallbackAgentId,
+      setAgentId: editor.setFallbackAgentId,
+      modelValue: editor.fallbackModelValue,
+      setModelValue: editor.setFallbackModelValue,
+    },
+    subagent: {
+      callable: editor.subagentCallable,
+      setCallable: editor.setSubagentCallable,
+    },
     prompts: {
       text: editor.editRecommendedPromptsText,
       setText: editor.setEditRecommendedPromptsText,

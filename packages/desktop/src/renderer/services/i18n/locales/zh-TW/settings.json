@@ -1416,5 +1416,13 @@
   "crossSessionMessageDesc": "允許 Agent 向你的其他對話傳送訊息。關閉後，輸入框的 @@ 對話提及與投遞功能會同時停用。",
   "crossSessionMessageDisabledBanner": "跨對話訊息已關閉，輸入框的 @@ 對話提及不可用。",
   "crossSessionMessageResume": "重新開啟",
-  "crossSessionMessageUpdateFailed": "跨對話訊息設定更新失敗"
+  "crossSessionMessageUpdateFailed": "跨對話訊息設定更新失敗",
+  "assistantFallbackAgent": "Fallback",
+  "assistantFallbackAgentPlaceholder": "不啟用（可選）",
+  "assistantFallbackModelPlaceholder": "Fallback 模型（可選）",
+  "assistantFallbackHint": "主 Agent 啟動失敗或異常時，自動切換至此備用 Agent 與模型。",
+  "assistantSubagentRole": "SubAgent",
+  "assistantSubagentCallableLabel": "可以被當作 SubAgent 調用",
+  "assistantSubagentCallableHint": "勾選後，其他 Agent 可將任務委派給此助手，並在右側欄 SubAgent 分頁即時查看輸出。",
+  "assistantFallbackBadge": "Fallback：{{target}}"
 }

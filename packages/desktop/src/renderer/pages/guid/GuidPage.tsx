@@ -35,7 +35,8 @@ import { useOpenFileSelector } from '@/renderer/hooks/file/useOpenFileSelector';
 import { appendSpeechTranscript } from '@/renderer/hooks/system/useSpeechInput';
 import { useLiveTranscriptInsertion } from '@/renderer/hooks/system/useLiveTranscriptInsertion';
 import { ArrowRightUp } from '@icon-park/react';
-import { Button, ConfigProvider } from '@arco-design/web-react';
+import { useManagedAgentRuntimeCatalog } from '@/renderer/hooks/agent/useManagedAgents';
+import { Button, ConfigProvider, Tag, Tooltip } from '@arco-design/web-react';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -586,21 +587,59 @@ const GuidPage: React.FC = () => {
   // Only aionrs now — Gemini runs as a regular ACP backend with ACP-cached models.
   const PROVIDER_BASED_AGENTS = new Set(['aionrs']);
   const isGeminiMode = PROVIDER_BASED_AGENTS.has(agentSelection.selectedAssistantBackend);
+  const managedAgentRuntimeCatalog = useManagedAgentRuntimeCatalog();
+  const assistantFallbackSummary = useMemo(() => {
+    const fallbackAgentId = selectedAssistantDetail?.fallback_agent_id?.trim();
+    if (!fallbackAgentId) {
+      return null;
+    }
+    const fallbackAgent = managedAgentRuntimeCatalog.find(
+      (agent) => agent.id === fallbackAgentId || agent.backend === fallbackAgentId
+    );
+    const agentLabel = fallbackAgent?.name || fallbackAgent?.backend || fallbackAgentId;
+    const modelValue = selectedAssistantDetail?.fallback_model_value?.trim();
+    return modelValue ? `${agentLabel} · ${modelValue}` : agentLabel;
+  }, [
+    managedAgentRuntimeCatalog,
+    selectedAssistantDetail?.fallback_agent_id,
+    selectedAssistantDetail?.fallback_model_value,
+  ]);
 
   // Build the mention dropdown node
   // Build the model selector node
   const modelSelectorNode = (
-    <GuidModelSelector
-      isGeminiMode={isGeminiMode}
-      modelList={modelSelection.modelList}
-      current_model={modelSelection.current_model}
-      setCurrentModel={setGuidCurrentModel}
-      currentAcpCachedModelInfo={agentSelection.currentAcpCachedModelInfo}
-      selectedAcpModel={agentSelection.selectedAcpModel}
-      setSelectedAcpModel={setGuidSelectedAcpModel}
-      thoughtLevelOption={isGeminiMode ? null : agentSelection.currentThoughtLevelOption}
-      onThoughtLevelSelect={setGuidSelectedThoughtLevel}
-    />
+    <div className='flex items-center gap-6px min-w-0'>
+      <GuidModelSelector
+        isGeminiMode={isGeminiMode}
+        modelList={modelSelection.modelList}
+        current_model={modelSelection.current_model}
+        setCurrentModel={setGuidCurrentModel}
+        currentAcpCachedModelInfo={agentSelection.currentAcpCachedModelInfo}
+        selectedAcpModel={agentSelection.selectedAcpModel}
+        setSelectedAcpModel={setGuidSelectedAcpModel}
+        thoughtLevelOption={isGeminiMode ? null : agentSelection.currentThoughtLevelOption}
+        onThoughtLevelSelect={setGuidSelectedThoughtLevel}
+      />
+      {assistantFallbackSummary ? (
+        <Tooltip
+          content={t('settings.assistantFallbackHint', {
+            defaultValue:
+              'Automatically switches to this agent and model if the main agent fails or hits a startup error.',
+          })}
+        >
+          <Tag
+            size='small'
+            data-testid='guid-assistant-fallback-badge'
+            className='!rounded-full !border !border-border-2 !bg-fill-1 !px-8px !text-11px !text-t-secondary max-w-200px truncate shrink-0'
+          >
+            {t('settings.assistantFallbackBadge', {
+              defaultValue: 'Fallback: {{target}}',
+              target: assistantFallbackSummary,
+            })}
+          </Tag>
+        </Tooltip>
+      ) : null}
+    </div>
   );
 
   const handleSpeechTranscript = useCallback(

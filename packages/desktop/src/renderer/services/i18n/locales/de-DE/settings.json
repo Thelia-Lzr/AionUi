@@ -1414,5 +1414,13 @@
   "crossSessionMessageDesc": "Erlaubt Agenten, Nachrichten an Ihre anderen Unterhaltungen zu senden. Beim Ausschalten wird auch die @@-Erwähnung im Eingabefeld deaktiviert.",
   "crossSessionMessageDisabledBanner": "Nachrichten zwischen Unterhaltungen sind aus, die @@-Erwähnung ist nicht verfügbar.",
   "crossSessionMessageResume": "Wieder einschalten",
-  "crossSessionMessageUpdateFailed": "Einstellung konnte nicht aktualisiert werden"
+  "crossSessionMessageUpdateFailed": "Einstellung konnte nicht aktualisiert werden",
+  "assistantFallbackAgent": "Fallback",
+  "assistantFallbackAgentPlaceholder": "Keines (optional)",
+  "assistantFallbackModelPlaceholder": "Fallback-Modell (optional)",
+  "assistantFallbackHint": "Wechselt automatisch zu diesem Agenten und Modell, wenn der Hauptagent fehlschlägt.",
+  "assistantSubagentRole": "SubAgent",
+  "assistantSubagentCallableLabel": "Als SubAgent aufrufbar",
+  "assistantSubagentCallableHint": "Wenn aktiviert, können andere Agenten Aufgaben an diesen Assistenten delegieren.",
+  "assistantFallbackBadge": "Fallback: {{target}}"
 }

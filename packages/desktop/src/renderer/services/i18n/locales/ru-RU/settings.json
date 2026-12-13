@@ -1428,5 +1428,13 @@
   "crossSessionMessageDesc": "Разрешить агентам отправлять сообщения в ваши другие беседы. При отключении также отключается упоминание @@ в поле ввода.",
   "crossSessionMessageDisabledBanner": "Сообщения между беседами отключены, упоминание @@ недоступно.",
   "crossSessionMessageResume": "Включить снова",
-  "crossSessionMessageUpdateFailed": "Не удалось обновить настройку сообщений между беседами"
+  "crossSessionMessageUpdateFailed": "Не удалось обновить настройку сообщений между беседами",
+  "assistantFallbackAgent": "Резерв (Fallback)",
+  "assistantFallbackAgentPlaceholder": "Не выбран (необязательно)",
+  "assistantFallbackModelPlaceholder": "Резервная модель (необязательно)",
+  "assistantFallbackHint": "Автоматически переключается на этот агент и модель при сбое основного агента.",
+  "assistantSubagentRole": "SubAgent",
+  "assistantSubagentCallableLabel": "Разрешить вызов в качестве SubAgent",
+  "assistantSubagentCallableHint": "Когда включено, другие агенты могут делегировать задачи этому ассистенту.",
+  "assistantFallbackBadge": "Fallback: {{target}}"
 }

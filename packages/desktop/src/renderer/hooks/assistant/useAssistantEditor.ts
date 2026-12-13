@@ -96,6 +96,9 @@ export const useAssistantEditor = ({
   const [defaultMcpMode, setDefaultMcpMode] = useState<AssistantMcpDefaultMode>('auto');
   const [availableMcpServers, setAvailableMcpServers] = useState<IMcpServer[]>([]);
   const [selectedMcpIds, setSelectedMcpIds] = useState<string[]>([]);
+  const [fallbackAgentId, setFallbackAgentIdState] = useState('');
+  const [fallbackModelValue, setFallbackModelValue] = useState('');
+  const [subagentCallable, setSubagentCallable] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
   const [deleteConfirmVisible, setDeleteConfirmVisible] = useState(false);
   const [promptViewMode, setPromptViewMode] = useState<'edit' | 'preview'>('preview');
@@ -201,6 +204,9 @@ export const useAssistantEditor = ({
     setDefaultSkillsMode('fixed');
     setDefaultMcpMode('auto');
     setSelectedMcpIds([]);
+    setFallbackAgentIdState('');
+    setFallbackModelValue('');
+    setSubagentCallable(false);
   }, []);
 
   const resetModelAndPermissionDefaults = useCallback(() => {
@@ -211,6 +217,17 @@ export const useAssistantEditor = ({
     setDefaultThoughtLevelMode('auto');
     setDefaultThoughtLevelValue('');
   }, []);
+
+  const setFallbackAgentId = useCallback(
+    (nextAgentId: string) => {
+      if (fallbackAgentId === nextAgentId) {
+        return;
+      }
+      setFallbackAgentIdState(nextAgentId);
+      setFallbackModelValue('');
+    },
+    [fallbackAgentId]
+  );
 
   const setEditAgent = useCallback(
     (nextAgent: string) => {
@@ -264,6 +281,9 @@ export const useAssistantEditor = ({
       setDefaultSkillsMode(detail.defaults.skills.mode === 'auto' ? 'auto' : 'fixed');
       setDefaultMcpMode(detail.defaults.mcps.mode === 'fixed' ? 'fixed' : 'auto');
       setSelectedMcpIds(detail.defaults.mcps.value ?? []);
+      setFallbackAgentIdState(detail.fallback_agent_id || '');
+      setFallbackModelValue(detail.fallback_model_value || '');
+      setSubagentCallable(Boolean(detail.subagent_callable));
       setAvailableSkills(skillsList);
       setBuiltinAutoSkills(autoSkills);
       setAvailableMcpServers(mcpServers);
@@ -337,6 +357,9 @@ export const useAssistantEditor = ({
       setDefaultSkillsMode(detail.defaults.skills.mode === 'auto' ? 'auto' : 'fixed');
       setDefaultMcpMode(detail.defaults.mcps.mode === 'fixed' ? 'fixed' : 'auto');
       setSelectedMcpIds(detail.defaults.mcps.value ?? []);
+      setFallbackAgentIdState(detail.fallback_agent_id || '');
+      setFallbackModelValue(detail.fallback_model_value || '');
+      setSubagentCallable(Boolean(detail.subagent_callable));
       setAvailableSkills(skillsList);
       setBuiltinAutoSkills(autoSkills);
       setAvailableMcpServers(mcpServers);
@@ -460,6 +483,9 @@ export const useAssistantEditor = ({
           disabled_builtin_skills: disabledBuiltinSkills.length > 0 ? disabledBuiltinSkills : undefined,
           recommended_prompts: recommendedPrompts,
           defaults,
+          subagent_callable: subagentCallable,
+          fallback_agent_id: fallbackAgentId.trim(),
+          fallback_model_value: fallbackAgentId.trim() ? fallbackModelValue.trim() : '',
         };
         const created = await ipcBridge.assistants.create.invoke(createRequest);
         await persistAssistantRules(created.id, editContext);
@@ -489,6 +515,9 @@ export const useAssistantEditor = ({
                   ? { mode: 'fixed', value: defaultThoughtLevelValue.trim() }
                   : { mode: defaultThoughtLevelMode },
             },
+            subagent_callable: subagentCallable,
+            fallback_agent_id: fallbackAgentId.trim(),
+            fallback_model_value: fallbackAgentId.trim() ? fallbackModelValue.trim() : '',
           };
         } else if (isGeneratedAssistant(activeAssistant)) {
           updateRequest = {
@@ -499,6 +528,9 @@ export const useAssistantEditor = ({
             disabled_builtin_skills: disabledBuiltinSkills.length > 0 ? disabledBuiltinSkills : undefined,
             recommended_prompts: recommendedPrompts,
             defaults,
+            subagent_callable: subagentCallable,
+            fallback_agent_id: fallbackAgentId.trim(),
+            fallback_model_value: fallbackAgentId.trim() ? fallbackModelValue.trim() : '',
           };
         } else {
           updateRequest = {
@@ -512,6 +544,9 @@ export const useAssistantEditor = ({
             disabled_builtin_skills: disabledBuiltinSkills.length > 0 ? disabledBuiltinSkills : undefined,
             recommended_prompts: recommendedPrompts,
             defaults,
+            subagent_callable: subagentCallable,
+            fallback_agent_id: fallbackAgentId.trim(),
+            fallback_model_value: fallbackAgentId.trim() ? fallbackModelValue.trim() : '',
           };
         }
         await ipcBridge.assistants.update.invoke(updateRequest);
@@ -640,6 +675,12 @@ export const useAssistantEditor = ({
     availableMcpServers,
     selectedMcpIds,
     setSelectedMcpIds,
+    fallbackAgentId,
+    setFallbackAgentId,
+    fallbackModelValue,
+    setFallbackModelValue,
+    subagentCallable,
+    setSubagentCallable,
     isCreating,
     deleteConfirmVisible,
     setDeleteConfirmVisible,
